@@ -1,0 +1,6 @@
+JExcelApi 2.6.12, copyright Andrew Khan and contributors.
+Distributed under GNU Lesser General Public License version 2.1 or later.
+License: JExcelApi-LGPL-2.1.txt
+Unmodified source: https://repo.maven.apache.org/maven2/net/sourceforge/jexcelapi/jxl/2.6.12/jxl-2.6.12-sources.jar
+The application source can be rebuilt with a replacement JExcelApi library
+by changing the dependency in app/build.gradle.

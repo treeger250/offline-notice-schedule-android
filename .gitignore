@@ -1,0 +1,11 @@
+.local/
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+.codex-attachments/
+交付/
+*.jks
+*.p12
+__pycache__/

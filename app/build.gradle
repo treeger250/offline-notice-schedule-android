@@ -1,0 +1,40 @@
+plugins { id 'com.android.application' version '8.7.3' }
+
+android {
+    namespace 'cn.quicknotice.reader'
+    compileSdk 35
+    testBuildType = providers.gradleProperty('acceptanceBuild').getOrElse('debug')
+    if (System.getenv('NOTICE_KEYSTORE')) {
+        signingConfigs {
+            localRelease {
+                storeFile file(System.getenv('NOTICE_KEYSTORE'))
+                storePassword System.getenv('NOTICE_STORE_PASS')
+                keyAlias 'notice-reader'
+                keyPassword System.getenv('NOTICE_STORE_PASS')
+            }
+        }
+        buildTypes.release.signingConfig = signingConfigs.localRelease
+    }
+    defaultConfig {
+        applicationId 'cn.quicknotice.reader'
+        minSdk 23
+        targetSdk 34
+        testInstrumentationRunner 'cn.quicknotice.reader.Acceptance'
+        versionCode 16
+        versionName '1.15'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    packaging.jniLibs.useLegacyPackaging = true
+    packaging.resources.excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE*', 'META-INF/NOTICE*',
+                                      'META-INF/versions/9/OSGI-INF/MANIFEST.MF']
+}
+dependencies {
+    implementation('net.sourceforge.jexcelapi:jxl:2.6.12') { exclude group: 'log4j', module: 'log4j' }
+    implementation 'com.google.mlkit:text-recognition-chinese:16.0.1'
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.22.0'
+    implementation 'com.tom-roush:pdfbox-android:2.0.27.0'
+    implementation 'androidx.exifinterface:exifinterface:1.3.7'
+}
